@@ -1,0 +1,17 @@
+version: '3'
+services:
+  bolinha-api:
+    image: 070913/adarosci:bolinhamagica_back
+    restart: always
+    ports:
+      - "3333:3333"
+    environment:
+      #CONNECTION_STRING: "postgresql://bolinhamagina:eW87LjA5Wgv3EdnM@private-db-postgresql-nyc1-23238-do-user-6474816-0.a.db.ondigitalocean.com:25060/bolinhamagina?sslmode=require"
+      CONNECTION_STRING: "user=bolinha password=bolinha host=172.17.0.1 port=5432 dbname=bolinha sslmode=disable"
+      TIMEOUT: "72000"
+
+  bolinha-front:
+    image: 070913/adarosci:bolinhamagica_front
+    restart: always
+    ports:
+      - "3000:80"
